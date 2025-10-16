@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Good Fruit International College</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --deep-green:#133d20;
+      --mid-green:#2a7a3b;
+      --cream:#fbf9e6;
+      --pale:#f6f7e8;
+      --muted:#6b7a6a;
+      --gold:#ffd36b;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:"Poppins",sans-serif;
+      color:#0b1b12;
+      background:linear-gradient(180deg,#fbf9f4 0%,#f3f6f2 60%);
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* ===== Topbar ===== */
+    .topbar{
+      width:100%;
+      background:var(--deep-green);
+      color:#fff;
+      display:flex;justify-content:center;gap:2rem;
+      padding:.6rem 0;
+      font-weight:700;letter-spacing:.3px;
+    }
+    .topbar a{color:#fff;text-decoration:none;padding:.4rem .8rem}
+    .topbar a:hover{opacity:.8}
+
+    /* ===== Header ===== */
+    .header-block{text-align:center;padding:1.4rem .6rem;}
+    .school-logo{
+      width:90px;height:90px;border-radius:50%;
+      margin:0 auto .6rem;
+      background:linear-gradient(135deg,var(--mid-green),var(--deep-green));
+      display:flex;align-items:center;justify-content:center;
+      border:5px solid rgba(255,255,255,.7);
+      box-shadow:0 4px 20px rgba(0,0,0,.12);
+    }
+    .school-logo img{width:82px;height:82px;object-fit:contain}
+    .school-title{font-weight:800;font-size:clamp(1rem,2vw,1.4rem);}
+    .school-sub{font-size:clamp(.8rem,1.5vw,1rem);color:var(--muted);}
+
+    /* ===== Green Separator ===== */
+    .green-band{width:100%;height:34px;background:var(--deep-green);display:flex;align-items:center;justify-content:center;}
+    .green-band .slot{width:84px;height:12px;border-radius:4px;background:var(--cream);}
+
+    /* ===== Hero ===== */
+    .hero{
+      display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+      padding:clamp(1rem,5vw,4rem);
+      background:linear-gradient(180deg,var(--pale),#fffef5);
+      position:relative;overflow:hidden;
+    }
+    .hero::after{
+      content:"";position:absolute;left:-10%;right:-10%;bottom:-90px;
+      height:240px;background:linear-gradient(135deg,rgba(33,100,60,.06),rgba(42,122,59,.02));
+      transform:skewY(-6deg);z-index:0;
+    }
+    .hero-left{flex:1 1 400px;z-index:1;padding-right:clamp(0,3vw,1rem);
+      animation: slideUp 1.4s ease-out forwards;opacity:0;}
+    @keyframes slideUp{
+      0%{opacity:0;transform:translateY(80px);}
+      100%{opacity:1;transform:translateY(0);}
+    }
+    .kicker{
+      display:inline-block;padding:.5rem .9rem;border-radius:999px;
+      background:rgba(42,122,59,.07);color:var(--mid-green);
+      font-weight:700;margin-bottom:.8rem;font-size:clamp(.8rem,2vw,1rem);
+    }
+    .headline{
+      font-weight:900;font-size:clamp(1.6rem,4.2vw,2.4rem);
+      text-transform:uppercase;margin-bottom:.6rem;color:#0b1b12;
+      text-shadow:0 2px 0 rgba(255,255,255,.6),0 6px 18px rgba(10,20,10,.08);
+    }
+    .subtext{font-size:clamp(.9rem,1.8vw,1.1rem);color:var(--muted);margin-bottom:1.4rem;}
+    .cta-row{display:flex;flex-wrap:wrap;gap:.8rem}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:.9rem 1.4rem;border-radius:10px;font-weight:700;
+      cursor:pointer;border:2px solid transparent;transition:.3s;
+    }
+    .btn.primary{
+      background:linear-gradient(90deg,var(--mid-green),var(--deep-green));
+      color:#fff;box-shadow:0 8px 26px rgba(10,50,30,.15);
+    }
+    .btn.primary:hover{transform:translateY(-3px) scale(1.03);}
+    .btn.outline{background:transparent;border:2px solid var(--mid-green);color:var(--mid-green);}
+    .hero-right{flex:1 1 280px;z-index:1;max-width:380px;animation: fadeIn 2s ease-out forwards;opacity:0;}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(60px);}to{opacity:1;transform:translateY(0);}}
+    .hero-card{
+      background:#fff;padding:1.4rem;border-radius:12px;box-shadow:0 8px 30px rgba(8,14,10,.06);
+    }
+
+    /* ===== Welcome Section ===== */
+    .welcome {
+      background:linear-gradient(180deg,#0a3c20 0%,#155a30 100%);
+      color:#fff;text-align:center;padding:clamp(2rem,8vw,6rem) clamp(1rem,5vw,3rem);
+      position:relative;overflow:hidden;
+    }
+    .welcome::before{
+      content:"";position:absolute;top:0;left:-50%;width:200%;height:100%;
+      background:linear-gradient(120deg,rgba(255,255,255,0.07) 0%,rgba(255,255,255,0.05) 40%,rgba(255,255,255,0.1) 60%,transparent 100%);
+      animation: shimmerSlide 45s linear infinite;pointer-events:none;
+    }
+    @keyframes shimmerSlide{from{transform:translateX(-50%)}to{transform:translateX(50%)}}
+    .welcome-inner{max-width:1100px;margin:0 auto;animation: fadeUp 2.2s ease-out forwards;opacity:0;}
+    @keyframes fadeUp{0%{opacity:0;transform:translateY(100px) scale(.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
+    .welcome-title{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;text-transform:uppercase;margin-bottom:1.2rem;text-shadow:0 3px 10px rgba(0,0,0,.3);}
+    .welcome-text{max-width:820px;margin:0 auto 2.8rem;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.7;color:rgba(255,255,255,.9);}
+    .welcome-highlights{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem;}
+    .highlight{
+      flex:1 1 280px;background:rgba(255,255,255,0.12);
+      border-radius:16px;padding:1.8rem;box-shadow:0 10px 28px rgba(0,0,0,0.15);
+      transition:transform 0.5s ease,box-shadow 0.5s ease;backdrop-filter:blur(3px);
+      position:relative;overflow:hidden;
+    }
+    .highlight:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 14px 32px rgba(0,0,0,.25);}
+    .icon{
+      width:70px;height:70px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;
+      transform-style:preserve-3d;animation:float3D 6s ease-in-out infinite;
+    }
+    @keyframes float3D{
+      0%,100%{transform:translateY(0) rotateY(0);}
+      50%{transform:translateY(-8px) rotateY(15deg);}
+    }
+    .highlight h3{margin-bottom:.6rem;color:#ffef9f;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,0.25);}
+    .highlight p,.highlight ul{font-size:.95rem;line-height:1.6;color:rgba(255,255,255,0.85);text-align:left;}
+    .highlight ul{list-style:disc;margin-left:1.3rem;}
+    @media(max-width:800px){
+      .hero{flex-direction:column;text-align:center}
+      .hero-right{max-width:100%;margin-top:1.4rem}
+      .highlight{flex:1 1 100%;text-align:center;}
+      .highlight ul{list-style:none;margin:0;padding:0;}
+      .highlight ul li{margin:.4rem 0;}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <a href="https://gfic.schoolmgr.app/login" target="_blank">Staff Login</a>
+    <a href="https://gfic.schoolmgr.app/student/login" target="_blank">Student Login</a>
+  </div>
+
+  <!-- Header -->
+  <div class="header-block">
+    <div class="school-logo"><img src="gfic_logo.png" alt="GFIC Logo"></div><remove class="bg"></remove>
+    <div class="school-title">GOOD FRUIT INTERNATIONAL COLLEGE, ENUGWU-UKWU</div>
+    <div class="school-sub">Anambra State, Nigeria</div>
+  </div>
+
+  <div class="green-band"><div class="slot"></div></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="kicker">Academic Excellence & Moral Upbringing</div>
+      <h1 class="headline">Discover the future; where excellence and moral strength shape tomorrow’s leaders at GFIC.</h1>
+      <div class="subtext">Academic Excellence and Moral Upbringing.</div>
+      <div class="cta-row">
+        <a class="btn primary" href="https://wa.me/2347019972035/?text=Hi+I+want+to+make+enquiry+about+Good+Fruit+Inernational+College+" target="_blank">Learn More</a>
+        <a class="btn outline" href="#welcome">About GFIC</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <h4>Welcome to GFIC</h4>
+        <p>Join a community where values, discipline, and academic rigour combine to form leaders.</p>
+        <p style="margin-top:.6rem;color:var(--muted);font-size:.9rem"><strong>Contact:</strong> 07046944346 • 09028588877</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Welcome Section -->
+  <section class="welcome" id="welcome">
+    <div class="welcome-inner">
+      <h2 class="welcome-title">Welcome to Good Fruit International College</h2>
+      <p class="welcome-text">
+        Welcome to Good Fruit International College, Enugwu-Ukwu — a citadel of learning where academic excellence meets moral upbringing. 
+        Since our establishment, we have remained steadfast in our mission to nurture young minds and shape upright leaders who will influence society with wisdom, creativity, and integrity.
+      </p>
+
+      <div class="welcome-highlights">
+        <div class="highlight">
+          <div class="icon">
+            <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#bdf3cc"/><path d="M22 34l6 6 14-14" stroke="#046b2a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Our Mission</h3>
+          <p>To provide a holistic education that harmonises academic excellence with moral discipline. We aim to cultivate critical thinkers, creative problem-solvers, and compassionate leaders through quality teaching, character formation, and continuous learning.</p>
+        </div>
+
+        <div class="highlight">
+          <div class="icon">
+            <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#c5e8ff"/><path d="M32 18v28M18 32h28" stroke="#004a8f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Our Vision</h3>
+          <p>To be a world-class institution nurturing intellectually sound, morally upright, and socially responsible individuals who will lead with wisdom, integrity, and innovation in a dynamic global society.</p>
+        </div>
+
+        <div class="highlight">
+          <div class="icon">
+            <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#fff1cc"/><path d="M22 42l10-20 10 20" stroke="#e3b400" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Our Core Values</h3>
+          <ul>
+            <li>Faith</li>
+            <li>Discipline</li>
+            <li>Excellence</li>
+            <li>Integrity</li>
+            <li>Service</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- WHY CHOOSE GFIC (3D Numbered Version - Perfect Circles) -->
+<section class="why-choose">
+  <div class="why-inner">
+    <h2 class="why-title">Why Choose Good Fruit International College</h2>
+    <p class="why-sub">
+      At Good Fruit International College, we don’t just teach — we transform lives.  
+      Here’s why parents and students continue to trust and celebrate the Good Fruit Difference:
+    </p>
+
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-number"><span>1</span></div>
+        <div class="why-text">
+          <h3>Academic Excellence</h3>
+          <p>Our commitment to world-class teaching and innovative learning ensures that every student reaches their full intellectual potential. From science to the arts, our curriculum is rigorous, engaging, and globally relevant.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-number"><span>2</span></div>
+        <div class="why-text">
+          <h3>Moral and Character Formation</h3>
+          <p>True success begins with strong values. Every student is nurtured to grow in integrity, discipline, and compassion — producing not just scholars, but responsible citizens and leaders.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-number"><span>3</span></div>
+        <div class="why-text">
+          <h3>Experienced and Passionate Teachers</h3>
+          <p>Our educators bring passion and purpose into every lesson. They inspire curiosity, creativity, and confidence — empowering students to excel beyond limits.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-number"><span>4</span></div>
+        <div class="why-text">
+          <h3>Conducive Learning Environment</h3>
+          <p>Set in the peaceful town of Enugwu-Ukwu, our serene and well-equipped campus provides a safe environment where learning thrives and young minds flourish.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-number"><span>5</span></div>
+        <div class="why-text">
+          <h3>Holistic Development</h3>
+          <p>From academics to arts, leadership to life skills, we develop the whole child — intellectually, emotionally, and socially — preparing them to face the future with courage and grace.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-choose {
+    background: linear-gradient(180deg, #f9faf7 0%, #f3f8f4 100%);
+    padding: clamp(3rem, 8vw, 5rem) clamp(1rem, 5vw, 3rem);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-title {
+    color: #0d4d26;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+  }
+
+  .why-sub {
+    max-width: 820px;
+    margin: 0 auto 3rem;
+    color: #444;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    line-height: 1.8;
+  }
+
+  .why-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 950px;
+    margin: 0 auto;
+  }
+
+  .why-item {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    background: #ffffff;
+    padding: 1.8rem 1.6rem;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transform: translateY(60px);
+    opacity: 0;
+    animation: slideIn 1.6s ease-out forwards;
+  }
+
+  .why-item:nth-child(1){animation-delay:.2s}
+  .why-item:nth-child(2){animation-delay:.4s}
+  .why-item:nth-child(3){animation-delay:.6s}
+  .why-item:nth-child(4){animation-delay:.8s}
+  .why-item:nth-child(5){animation-delay:1s}
+
+  @keyframes slideIn {
+    0% { opacity: 0; transform: translateY(60px) scale(.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Perfect Circular 3D Numbers */
+  .why-number {
+    aspect-ratio: 1 / 1; /* ensures perfect circle always */
+    width: 80px;
+    background: radial-gradient(circle at 30% 20%, #bfffd2, #0f6934 90%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 900;
+    font-size: 2rem;
+    color: #fff;
+    box-shadow:
+      inset 0 4px 8px rgba(255,255,255,0.3),
+      0 6px 15px rgba(0,0,0,0.2);
+    border: 3px solid rgba(255,255,255,0.2);
+    animation: pulse3D 6s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  .why-number span {
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  @keyframes pulse3D {
+    0%,100% { transform: scale(1); box-shadow: 0 0 15px rgba(13,77,38,0.4); }
+    50% { transform: scale(1.08); box-shadow: 0 0 30px rgba(13,77,38,0.6); }
+  }
+
+  .why-text h3 {
+    color: #0e522b;
+    font-weight: 700;
+    margin-bottom: .4rem;
+    text-align: left;
+  }
+
+  .why-text p {
+    color: #333;
+    text-align: left;
+    font-size: .98rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 800px) {
+    .why-item {
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+    }
+    .why-text h3, .why-text p {
+      text-align: center;
+    }
+  }
+</style>
+<!-- QUICK LINKS SECTION -->
+<section class="quick-links">
+  <div class="quick-inner">
+    <h2 class="quick-title">Quick Links</h2>
+
+    <div class="quick-grid">
+      <a href="https://gfic.schoolmgr.app/termly-mock/result" class="quick-card">
+        <div class="quick-icon">
+          <img src="icons-results.png" alt="Termly Results">
+        </div>
+        <span>Check Termly Results</span>
+      </a>
+
+      <a href="https://gfic.schoolmgr.app/admission/result" class="quick-card">
+        <div class="quick-icon">
+          <img src="icons-admission.png" alt="Admission Result">
+        </div>
+        <span>Admission Result</span>
+      </a>
+
+      <a href="https://gfic.schoolmgr.app/student/login" class="quick-card">
+        <div class="quick-icon">
+          <img src="icons-student.png" alt="Student Portal">
+        </div>
+        <span>Students Login</span>
+      </a>
+
+      <a href="https://gfic.schoolmgr.app/login" class="quick-card">
+        <div class="quick-icon">
+          <img src="icons-staff.png" alt="Staff Portal">
+        </div>
+        <span>Staff Portal Login</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .quick-links {
+    background: linear-gradient(180deg, #f5faf6 0%, #e6f4ea 100%);
+    text-align: center;
+    padding: clamp(3rem, 8vw, 5rem) clamp(1rem, 5vw, 3rem);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quick-title {
+    color: #0d4d26;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2.2rem;
+    justify-items: center;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .quick-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 1.4rem 1rem;
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: all 0.5s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quick-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(13,77,38,0.08), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .quick-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 18px 38px rgba(0,0,0,0.15);
+  }
+
+  .quick-card:hover::before {
+    opacity: 1;
+  }
+
+  .quick-icon {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 20%, #bfffd2, #0f6934 90%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    box-shadow:
+      inset 0 4px 8px rgba(255,255,255,0.4),
+      0 6px 18px rgba(0,0,0,0.25);
+    animation: floatCircle 6s ease-in-out infinite;
+  }
+
+  .quick-icon img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+  }
+
+  @keyframes floatCircle {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  .quick-card span {
+    font-weight: 600;
+    color: #0e522b;
+    font-size: 1rem;
+    text-transform: capitalize;
+  }
+
+  @media (max-width: 600px) {
+    .quick-card {
+      width: 90%;
+    }
+    .quick-grid {
+      gap: 1.5rem;
+    }
+  }
+</style>
+<!-- ADMISSION SECTION -->
+<section class="admission-section" id="admission">
+  <div class="admission-inner">
+    <h2 class="admission-title">Admission Portal</h2>
+    <p class="admission-sub">Join the Good Fruit family — nurturing excellence and moral strength for tomorrow’s leaders.</p>
+
+    <button class="toggle-btn" id="toggleForm">🎓 Fill Admission Form Online</button>
+
+    <form id="admissionForm" class="admission-form">
+      <h3>Entrance / Admission Application</h3>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Admission Type</label>
+          <select id="admissionType" required>
+            <option value="">Select Class</option>
+            <option>JSS 1</option>
+            <option>JSS 2</option>
+            <option>JSS 3</option>
+            <option>SSS 1</option>
+            <option>SSS 2</option>
+            <option>SSS 3</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Admission Level</label>
+          <select id="admissionLevel" required>
+            <option value="">Select Level</option>
+            <option>Junior Secondary School</option>
+            <option>Senior Secondary School</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Admission Year</label>
+          <select id="admissionYear" required></select>
+        </div>
+
+        <div class="form-group">
+          <label>Examination Center</label>
+          <select id="examCenter" required>
+            <option value="">Select center</option>
+            <option>Enugwu-Ukwu Main Campus</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Surname</label>
+          <input type="text" id="surname" placeholder="Enter Surname" required>
+        </div>
+
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="firstname" placeholder="Enter First Name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Other Name</label>
+          <input type="text" id="othername" placeholder="Enter Other Name">
+        </div>
+
+        <div class="form-group">
+          <label>Sex</label>
+          <select id="sex" required>
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="example@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="e.g. 07046944346" required>
+        </div>
+      </div>
+
+      <button type="submit" class="apply-btn">Apply Now</button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .admission-section {
+    background: linear-gradient(180deg, #f7fff9 0%, #eaf8f0 100%);
+    padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .admission-title {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    color: #0d4d26;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .admission-sub {
+    color: #444;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    font-size: 1rem;
+  }
+
+  .toggle-btn {
+    background: #0f6934;
+    color: white;
+    border: none;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+
+  .toggle-btn:hover {
+    background: #139a4f;
+    transform: translateY(-3px);
+  }
+
+  .admission-form {
+    display: none;
+    margin-top: 2rem;
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    animation: fadeIn 1s ease forwards;
+  }
+
+  .admission-form h3 {
+    color: #0e522b;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem 2rem;
+  }
+
+  .form-group label {
+    font-weight: 600;
+    color: #0f3f21;
+    display: block;
+    margin-bottom: .3rem;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: .7rem .9rem;
+    border: 1.5px solid #b7e1c0;
+    border-radius: 10px;
+    background: #f9fff9;
+    font-size: .95rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: #0f6934;
+    box-shadow: 0 0 6px rgba(13, 77, 38, 0.25);
+  }
+
+  .apply-btn {
+    margin-top: 1.8rem;
+    background: #0f6934;
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s ease;
+  }
+
+  .apply-btn:hover {
+    background: #149c52;
+    transform: scale(1.05);
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(25px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+</style>
+
+<script>
+  // Expand Form Button
+  const toggleBtn = document.getElementById('toggleForm');
+  const admissionForm = document.getElementById('admissionForm');
+
+  toggleBtn.addEventListener('click', () => {
+    admissionForm.style.display = admissionForm.style.display === 'block' ? 'none' : 'block';
+    admissionForm.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Populate Year Dropdown (2025/2026 - 2098/2099)
+  const yearSelect = document.getElementById('admissionYear');
+  for (let start = 2025; start <= 2098; start++) {
+    const end = start + 1;
+    const option = document.createElement('option');
+    option.value = `${start}/${end}`;
+    option.textContent = `${start}/${end}`;
+    yearSelect.appendChild(option);
+  }
+
+  // Form Submission
+  document.getElementById('admissionForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const data = {
+      type: document.getElementById('admissionType').value,
+      level: document.getElementById('admissionLevel').value,
+      year: document.getElementById('admissionYear').value,
+      center: document.getElementById('examCenter').value,
+      surname: document.getElementById('surname').value,
+      firstname: document.getElementById('firstname').value,
+      othername: document.getElementById('othername').value,
+      sex: document.getElementById('sex').value,
+      email: document.getElementById('email').value,
+      phone: document.getElementById('phone').value
+    };
+
+    // Format WhatsApp Message
+    const message = `*GFIC Admission Application*\n\nAdmission Type: ${data.type}\nAdmission Level: ${data.level}\nAdmission Year: ${data.year}\nExam Center: ${data.center}\n\nStudent Info:\nSurname: ${data.surname}\nFirst Name: ${data.firstname}\nOther Name: ${data.othername}\nSex: ${data.sex}\nEmail: ${data.email}\nPhone: ${data.phone}`;
+
+    // WhatsApp Redirect
+    window.open(`https://wa.me/2347019972035?text=${encodeURIComponent(message)}`, '_blank');
+
+    // Email Redirect (simplified mailto)
+    window.location.href = `mailto:goodfruitinternationalcollege@gmail.com?subject=New Admission Application&body=${encodeURIComponent(message)}`;
+  });
+</script>
+<!-- CHECK ENTRANCE RESULT SECTION -->
+<section class="result-section" id="check-result">
+  <div class="result-inner">
+    <h2 class="result-title">Check Entrance / Admission Result</h2>
+    <p class="result-sub">
+      Easily access your examination outcome online. Enter your details and verify your admission status instantly.
+    </p>
+
+    <div class="result-card">
+      <div class="result-content">
+        <h3>Access Result Portal</h3>
+        <p>Click below to check your Good Fruit International College Entrance Examination Result.</p>
+        <a href="https://gfic.schoolmgr.app/admission/result" target="_blank" class="result-btn">
+          🔍 Check Result Now
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .result-section {
+    position: relative;
+    background: linear-gradient(180deg, #f5fff9 0%, #e8f6ec 100%);
+    padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 5vw, 3rem);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .result-title {
+    color: #0d4d26;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .result-sub {
+    color: #333;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+    font-size: 1rem;
+  }
+
+  .result-card {
+    background: white;
+    border-radius: 20px;
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 2rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    animation: fadeSlideUp 1.6s ease-out forwards;
+    transform: translateY(40px);
+    opacity: 0;
+  }
+
+  .result-content h3 {
+    font-weight: 700;
+    color: #0e522b;
+    margin-bottom: 0.8rem;
+  }
+
+  .result-content p {
+    color: #444;
+    margin-bottom: 1.8rem;
+  }
+
+  .result-btn {
+    background: #0f6934;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 20px rgba(13, 77, 38, 0.2);
+    display: inline-block;
+  }
+
+  .result-btn:hover {
+    background: #13a04e;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(13, 77, 38, 0.35);
+  }
+
+  @keyframes fadeSlideUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+</style>
+<!-- TESTIMONIAL SECTION (Boxed Version) -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonial-inner">
+    <h2 class="testi-title">What Parents & Students Say</h2>
+    <p class="testi-sub">A few kind words from those who’ve experienced the Good Fruit Difference.</p>
+
+    <div class="carousel">
+      <div class="testimonial-card active">
+        <p class="quote">“Good Fruit has truly shaped my daughter’s confidence. She’s more outspoken and responsible now. I’m grateful for the teachers’ care.”</p>
+        <h4 class="author">— Mrs. Nweke, Parent</h4>
+      </div>
+
+      <div class="testimonial-card">
+        <p class="quote">“I love the way we learn here. The lessons are fun, and my teachers always make sure I understand everything.”</p>
+        <h4 class="author">— Chisom Eze, Student (JSS 2)</h4>
+      </div>
+
+      <div class="testimonial-card">
+        <p class="quote">“Transferring my son to Good Fruit was one of my best decisions. The moral training and discipline here are exceptional.”</p>
+        <h4 class="author">— Mr. Okeke, Parent</h4>
+      </div>
+
+      <div class="testimonial-card">
+        <p class="quote">“I’ve made amazing friends here, and I’m always excited to come to school. I feel like I belong.”</p>
+        <h4 class="author">— Adaeze Okafor, Student (SS 1)</h4>
+      </div>
+    </div>
+
+    <div class="carousel-dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    background: linear-gradient(180deg, #e8f5ec 0%, #f5faf7 100%);
+    padding: clamp(3rem, 8vw, 5rem) clamp(1rem, 5vw, 3rem);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .testi-title {
+    color: #0d4d26;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+  }
+
+  .testi-sub {
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    color: #444;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    line-height: 1.7;
+  }
+
+  .carousel {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .testimonial-card {
+    display: none;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08),
+                inset 0 0 20px rgba(255,255,255,0.3);
+    padding: 2rem 1.8rem;
+    backdrop-filter: blur(6px);
+  }
+
+  .testimonial-card.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .quote {
+    font-style: italic;
+    color: #0d3b20;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .author {
+    font-weight: 700;
+    color: #136a36;
+    font-size: 1rem;
+  }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+    gap: 10px;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    background: #b0d8b6;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .dot.active {
+    background: #0d4d26;
+    transform: scale(1.3);
+  }
+
+  @media (max-width: 768px) {
+    .testimonial-card {
+      padding: 1.5rem 1.2rem;
+    }
+    .quote {
+      font-size: 1rem;
+    }
+  }
+</style>
+
+<script>
+  let currentIndex = 0;
+  const testimonials = document.querySelectorAll(".testimonial-card");
+  const dots = document.querySelectorAll(".dot");
+
+  function showTestimonial(index) {
+    testimonials.forEach((t, i) => {
+      t.classList.toggle("active", i === index);
+      dots[i].classList.toggle("active", i === index);
+    });
+  }
+
+  function nextTestimonial() {
+    currentIndex = (currentIndex + 1) % testimonials.length;
+    showTestimonial(currentIndex);
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => {
+      currentIndex = i;
+      showTestimonial(i);
+    });
+  });
+
+  setInterval(nextTestimonial, 7000); // rotates every 7s
+</script>
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <h2 class="contact-title">Get in Touch</h2>
+    <p class="contact-sub">
+      We’d love to hear from you. Whether you have a question, need assistance, or wish to partner with us — we’re just a call or message away.
+    </p>
+
+    <div class="contact-boxes">
+      <div class="contact-box">
+        <h3>Email Us</h3>
+        <p><a href="mailto:goodfruitinternationalcollege@gmail.com">goodfruitinternationalcollege@gmail.com</a></p>
+      </div>
+
+      <div class="contact-box">
+        <h3>Call Us</h3>
+        <p>07046944346 &nbsp; | &nbsp; 09028588877</p>
+      </div>
+
+      <div class="contact-box">
+        <h3>Visit Us</h3>
+        <p>Good Fruit International College,<br>Enugwu-Ukwu, Anambra State, Nigeria.</p>
+      </div>
+    </div>
+
+    <form id="contactForm" class="contact-form" onsubmit="sendMessage(event)">
+      <div class="form-row">
+        <input type="text" id="name" placeholder="Your Full Name" required>
+        <input type="email" id="email" placeholder="Your Email Address" required>
+      </div>
+      <input type="text" id="subject" placeholder="Subject" required>
+      <textarea id="message" placeholder="Your Message..." rows="5" required></textarea>
+      <button type="submit" class="btn primary">Submit Message</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  function sendMessage(event) {
+    event.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    const mailtoLink = `mailto:goodfruitinternationalcollege@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    )}`;
+    window.open(mailtoLink, '_blank');
+
+    const whatsappMessage = `Hello, my name is ${name}. I just sent you a message via your website:\n\nSubject: ${subject}\nMessage: ${message}`;
+    window.open(`https://wa.me/2347019972035?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
+
+    document.getElementById('contactForm').reset();
+  }
+</script>
+
+<style>
+  .contact {
+    background: linear-gradient(180deg, #f3f8f5 0%, #e8f5ec 100%);
+    padding: clamp(3rem, 8vw, 5rem) clamp(1rem, 5vw, 3rem);
+    text-align: center;
+    position: relative;
+  }
+
+  .contact-title {
+    color: #0d4d26;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+  }
+
+  .contact-sub {
+    max-width: 780px;
+    margin: 0 auto 2.8rem;
+    color: #444;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    line-height: 1.7;
+  }
+
+  .contact-boxes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto 3rem;
+  }
+
+  .contact-box {
+    flex: 1 1 280px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    padding: 2rem 1.6rem;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .contact-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.15);
+  }
+
+  .contact-box h3 {
+    color: #0d522c;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+
+  .contact-box a {
+    color: #0f6934;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .contact-box a:hover {
+    text-decoration: underline;
+  }
+
+  /* Contact Form */
+  .contact-form {
+    background: #fff;
+    padding: 2rem 1.8rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid #cfe5d8;
+    font-size: 1rem;
+    font-family: "Poppins", sans-serif;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .form-row input {
+    flex: 1 1 48%;
+  }
+
+  .contact-form input:focus, .contact-form textarea:focus {
+    border-color: #0f6934;
+    box-shadow: 0 0 10px rgba(15, 105, 52, 0.2);
+  }
+
+  .contact-form button {
+    background: linear-gradient(90deg, #2a7a3b, #0f6934);
+    color: #fff;
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-top: 1rem;
+  }
+
+  .contact-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 105, 52, 0.3);
+  }
+
+  @media (max-width: 800px) {
+    .contact-boxes {
+      flex-direction: column;
+      align-items: center;
+    }
+    .contact-box {
+      width: 100%;
+      max-width: 400px;
+    }
+    .form-row {
+      flex-direction: column;
+    }
+  }
+</style>
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>© <span id="year"></span> Good Fruit International College — Designed by 
+      <a href="https://wa.me/2347019972035?text=Hello,+I+would+love+to+book+you+for+a+web+project." 
+         target="_blank" class="designer-link">Omenkacity</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: linear-gradient(180deg, #0f522a 0%, #09381b 100%);
+    color: #fff;
+    text-align: center;
+    padding: 1.6rem 1rem;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    letter-spacing: .3px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      rgba(255,255,255,0.06) 0%,
+      rgba(255,255,255,0.03) 40%,
+      rgba(255,255,255,0.08) 60%,
+      transparent 100%
+    );
+    animation: footerShimmer 30s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes footerShimmer {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(50%); }
+  }
+
+  .footer-inner p {
+    position: relative;
+    z-index: 1;
+    font-size: 0.95rem;
+  }
+
+  .designer-link {
+    color: #ffef9f;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .designer-link:hover {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255,255,200,0.9);
+  }
+</style>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

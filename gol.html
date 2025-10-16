@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" onload="brython()">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏫 School Robotics Interactive Portal</title>
+
+  <style>
+    /* === Base Reset & Layout === */
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #f4f8f9;
+      color: #222;
+    }
+    header {
+      background: linear-gradient(90deg, #004d40, #00796b);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00ffb0; }
+      to { text-shadow: 0 0 25px #00ffb0; }
+    }
+
+    /* === Principal's Message === */
+    section#principal {
+      background: #e0f2f1;
+      padding: 3rem 1rem;
+      text-align: center;
+      border-bottom: 5px solid #00796b;
+      animation: fadeIn 2s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === Anthem & Motto === */
+    section#anthem {
+      background: #004d40;
+      color: white;
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+    section#anthem h2 {
+      font-size: 1.8rem;
+      color: #80cbc4;
+    }
+    section#anthem p {
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+
+    /* === Gallery === */
+    section#gallery {
+      background: #fafafa;
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .gallery-grid img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      transition: transform 0.4s;
+    }
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    /* === Robotics Valuation Tool === */
+    section#robotics {
+      background: linear-gradient(180deg, #002b20 0%, #004d40 100%);
+      color: #e2ffe9;
+      text-align: center;
+      padding: 4rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    section#robotics h2 {
+      font-size: 2rem;
+      color: #00ffb0;
+      text-shadow: 0 0 15px #00ff88;
+    }
+    .valuation-box {
+      background: #08372b;
+      padding: 2rem;
+      margin: 2rem auto;
+      border-radius: 12px;
+      max-width: 420px;
+      box-shadow: 0 0 25px rgba(0,255,128,0.2);
+    }
+    .valuation-box input {
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: none;
+      margin: 0.5rem;
+      width: 80%;
+    }
+    .valuation-box button {
+      background: #00ffb0;
+      color: #002b20;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background 0.3s;
+    }
+    .valuation-box button:hover {
+      background: #00d08a;
+    }
+
+    /* === Contact === */
+    footer {
+      background: #00332a;
+      color: #a8ffdd;
+      padding: 2rem;
+      text-align: center;
+    }
+    footer p {
+      margin: 0.5rem 0;
+    }
+  </style>
+</head>
+
+<body onload="brython()">
+
+  <header>
+    <h1>Greenfield International School</h1>
+    <p>Empowering young minds through robotics and innovation 🌍</p>
+  </header>
+
+  <section id="principal">
+    <h2>Message from the Principal</h2>
+    <p>
+      “At Greenfield, we nurture curiosity, creativity, and collaboration. 
+      Robotics is not just technology — it’s a bridge to the future.”
+    </p>
+  </section>
+
+  <section id="anthem">
+    <h2>School Anthem & Motto</h2>
+    <p>🎵 “Knowledge, Honor, and Progress, our guiding flame.”</p>
+    <p><strong>Motto:</strong> Learning, Leading, Lighting the Future.</p>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery-grid">
+      <img src="https://picsum.photos/400/250?1" alt="Robotics Club">
+      <img src="https://picsum.photos/400/250?2" alt="Science Fair">
+      <img src="https://picsum.photos/400/250?3" alt="Students at Work">
+    </div>
+  </section>
+
+  <section id="robotics">
+    <h2>🤖 Robotics Valuation Tool</h2>
+    <div class="valuation-box">
+      <label>Enter Robot Components Count:</label><br />
+      <input type="number" id="components" placeholder="e.g., 12" /><br />
+      <label>Enter AI Level (1-10):</label><br />
+      <input type="number" id="aiLevel" placeholder="e.g., 7" /><br />
+      <button onclick="calculateValue()">Calculate Valuation</button>
+      <p id="valuationResult"></p>
+    </div>
+    <div id="robot-arm" style="margin: 2rem auto; width: 100px; height: 100px; border: 3px solid #00ffb0; border-radius: 50%; position: relative;">
+      <div id="arm" style="width:4px;height:50px;background:#00ffb0;position:absolute;top:50%;left:50%;transform-origin:top;"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>📍 123 Innovation Drive, Greenfield City</p>
+    <p>📧 info@greenfieldschool.edu | ☎ +123 456 7890</p>
+    <p>© 2025 Greenfield International School</p>
+  </footer>
+
+  <!-- Brython (Python in Browser) -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/brython@3.12.1/brython.min.js"></script>
+
+  <!-- Robotics Interactivity Script -->
+  <script>
+    // Rotating robot arm animation
+    let angle = 0;
+    setInterval(() => {
+      angle += 5;
+      document.getElementById("arm").style.transform = "rotate(" + angle + "deg)";
+    }, 100);
+
+    // Valuation calculator logic
+    function calculateValue() {
+      const components = parseInt(document.getElementById("components").value) || 0;
+      const ai = parseInt(document.getElementById("aiLevel").value) || 0;
+      const value = (components * 1200) + (ai * 3500);
+      document.getElementById("valuationResult").innerHTML = 
+        "💰 Estimated Robotics Project Value: $" + value.toLocaleString();
+    }
+  </script>
+
+  <!-- Embedded Python Example (using Brython) -->
+  <script type="text/python">
+from browser import document, console
+console.log("✅ Brython Python script active - robotics mode initialized")
+
+def greet_robot(event):
+    console.log("🤖 Python processed a robotics event!")
+
+document.bind("click", greet_robot)
+  </script>
+
+</body>
+</html>
